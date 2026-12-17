@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тони Старк: инженер, который построил себя заново</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="stark-intro" class="stark-intro">
+  <div class="intro-video-wrap" aria-hidden="true">
+    <video id="intro-video" autoplay muted loop playsinline preload="auto" poster="images/hero.jpg" disablepictureinpicture tabindex="-1">
+      <source src="video/intro.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="intro-bg"></div>
+  <div class="intro-video-overlay"></div>
+  <div class="intro-grid"></div>
+  <div class="intro-data intro-left">STARK INDUSTRIES<br>ARCHIVE / 001</div>
+  <div class="intro-data intro-right">SYSTEM READY<br>ARC REACTOR // ONLINE</div>
+
+  <div class="intro-content">
+    <p class="intro-kicker">MARVEL // TONY STARK // CLASSIFIED DOSSIER</p>
+    <div class="intro-reactor"><span></span></div>
+    <p class="intro-small">THE MAN BEHIND THE ARMOR</p>
+    <h1>TONY<br><span>STARK</span></h1>
+    <p class="intro-description">
+      Гений, миллиардер, изобретатель и человек, который создал Железного человека
+      не потому, что получил суперсилу, а потому что сам построил её.
+    </p>
+    <button id="enter-site" class="intro-button">ОТКРЫТЬ ДОСЬЕ <span>→</span></button>
+  </div>
+
+  <div class="intro-bottom">
+    <span>SCROLL TO ENTER</span>
+    <i></i>
+    <span>MK / ARCHIVE</span>
+  </div>
+</section>
+
+<header><strong>Тони Старк</strong>
+<button id="burger" aria-expanded="false" aria-controls="menu">Меню</button>
+<nav id="menu"><a href="#morph">Превращение</a><a href="#bio">Биография</a><a href="#gallery">Галерея</a><a href="#skills">Способности</a><a href="#dossier">Досье</a><a href="#links">Фильмы и комиксы</a><a href="#contact">Обратная связь</a></nav></header>
+<main>
+<div class="hero">
+ <div><h1>Тони Старк</h1><p>Изобретатель, миллиардер и супергерой без суперспособностей. Всё, что делает его Железным человеком, он спроектировал сам.</p><a class="btn" href="#bio">Узнать его историю</a></div>
+ <div class="pic">Фото героя: images/hero.jpg<img src="images/hero.jpg" alt="Тони Старк"></div>
+</div>
+<div id="morph"><div class="stage"><h2>Превращение</h2>
+<div class="frame"><span>images/tony.jpg</span><img src="images/tony.jpg" alt="Тони Старк превращается в Железного человека"><div id="tiles" aria-hidden="true"></div><div id="scan"></div></div>
+<p id="phase" role="status">Листайте вниз, чтобы надеть броню</p></div></div>
+<section id="bio"><h2>Биография в киновселенной</h2>
+<ol class="time">
+<li><b>Наследник</b>Сын промышленника Говарда Старка рано окончил MIT и возглавил оружейную компанию отца.</li>
+<li><b>Плен, 2008</b>После нападения в Афганистане оказался в плену и собрал в пещере первый бронекостюм.</li>
+<li><b>Мститель, 2012</b>Вошёл в команду Мстителей и защищал Нью-Йорк от вторжения.</li>
+<li><b>Ошибки и ответственность, 2015–2017</b>Создание Альтрона и раскол команды заставили его переосмыслить свою роль. Он стал наставником Питера Паркера.</li>
+<li><b>Финал, 2019</b>Уже будучи отцом Морган, пожертвовал собой, чтобы победить Таноса.</li>
+</ol></section>
+<section id="gallery"><h2>Галерея</h2><div class="grid">
+<div class="pic">images/1.jpg<img src="images/1.jpg" alt="Кадр 1" loading="lazy"></div>
+<div class="pic">images/2.jpg<img src="images/2.jpg" alt="Кадр 2" loading="lazy"></div>
+<div class="pic">images/3.jpg<img src="images/3.jpg" alt="Кадр 3" loading="lazy"></div>
+<div class="pic">images/4.jpg<img src="images/4.jpg" alt="Кадр 4" loading="lazy"></div>
+</div></section>
+<section id="skills"><h2>Способности и особенности</h2><dl>
+<dt>Инженерный гений</dt><dd>Проектирует броню, источники энергии и системы управления.</dd>
+<dt>Искусственный интеллект</dt><dd>Работает с помощниками J.A.R.V.I.S. и F.R.I.D.A.Y.</dd>
+<dt>Бронекостюм</dt><dd>Даёт полёт, защиту и вооружение; постоянно дорабатывается.</dd>
+<dt>Характер</dt><dd>Остроумный и самоуверенный, но готовый отвечать за последствия своих решений.</dd>
+</dl></section>
+<section id="dossier" class="dossier">
+  <div class="dossier-head">
+    <div>
+      <span class="eyebrow">STARK ARCHIVE // FILE 001</span>
+      <h2>Досье: Тони Старк</h2>
+      <p class="dossier-intro">Тони Старк — один из главных инженеров и изобретателей киновселенной Marvel. Его сила не в сверхспособностях, а в способности превращать идеи в работающие технологии. Ниже — краткое досье о личности, технологиях и пути героя.</p>
+    </div>
+    <div class="dossier-status"><b>STATUS</b><span>ACTIVE ARCHIVE</span><i></i></div>
+  </div>
+
+  <div class="dossier-grid">
+    <article><span>01 // ПРОФИЛЬ</span><h3>Гений-инженер</h3><p>Тони умеет быстро разбирать сложные задачи на части, создавать прототипы и улучшать их после каждого испытания. Броня для него — постоянно развивающийся инженерный проект.</p></article>
+    <article><span>02 // МОТИВАЦИЯ</span><h3>Ответственность</h3><p>После столкновения с последствиями собственных технологий Старк постепенно меняет отношение к своей работе и начинает использовать знания не только ради бизнеса, но и ради защиты людей.</p></article>
+    <article><span>03 // ТЕХНОЛОГИИ</span><h3>Броня и ИИ</h3><p>Реакторы, системы полёта, защитные материалы, интерфейсы и искусственный интеллект становятся частью его единой технологической экосистемы.</p></article>
+    <article><span>04 // ЛИЧНОСТЬ</span><h3>Характер</h3><p>Самоуверенность, юмор и импульсивность сочетаются с сильным чувством ответственности. Именно внутренние изменения делают историю Старка больше, чем просто историю супергеройского костюма.</p></article>
+  </div>
+
+  <div class="facts-strip">
+    <div><b>1963</b><span>первое появление в комиксах</span></div>
+    <div><b>2008</b><span>первый фильм «Железный человек»</span></div>
+    <div><b>MK</b><span>серия поколений брони</span></div>
+    <div><b>AI</b><span>J.A.R.V.I.S. и F.R.I.D.A.Y.</span></div>
+  </div>
+</section>
+<section id="links"><h2>Где увидеть и прочитать</h2>
+<p>Впервые герой появился в комиксе Tales of Suspense №39 в 1963 году. В кино с 2008 года его играл Роберт Дауни-младший: «Железный человек» (три фильма), «Мстители» (четыре фильма), «Первый мститель: Противостояние», «Человек-паук: Возвращение домой».</p>
+<p><a href="https://www.marvel.com/characters/iron-man-tony-stark">Страница героя на Marvel.com</a></p></section>
+<section id="contact"><h2>Обратная связь</h2>
+<form id="form" action="https://formspree.io/f/xaejbkgy" method="POST">
+<label>Имя<input name="name" required minlength="2"></label>
+<label class="hp" aria-hidden="true">Не заполняйте<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<label>Email<input name="email" type="email" required></label>
+<label>Сообщение<textarea name="message" rows="5" required minlength="10"></textarea></label>
+<button class="btn">Отправить сообщение</button><p id="status" role="status"></p></form></section>
+</main>
+<footer><p>Учебный фан-сайт, 2026. Персонаж принадлежит Marvel.</p><a href="https://github.com/">GitHub</a><a href="https://vk.com/">VK</a></footer>
+<div id="bar"></div>
+<script src="script.js"></script>
+</body></html>
