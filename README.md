@@ -102,7 +102,7 @@ http://localhost:8000
 
 
 📁 Структура проекта 
-STARK_SITE_V10_VIDEO/
+STARK_SITE/
 │
 ├── index.html
 ├── style.css
@@ -124,7 +124,8 @@ STARK_SITE_V10_VIDEO/
 ├── intro.mp4
 └── .gitkeep
 
- ⚙️ Технологии 
+
+ ⚙️ Технологии 
 Проект сделан без фреймворков. 
 Используются: 
 HTML5 — структура страницы;
@@ -245,7 +246,11 @@ Tony Stark / Iron Man — персонаж Marvel.
  
  👤 Автор 
 GitHub: @alvarez777888 
+
 Проект: STARK SITE
+
 Тематика: Tony Stark / Iron Man
+
 Тип: учебный фан-сайт
+
 Год: 2026 
