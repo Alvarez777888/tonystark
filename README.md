@@ -104,24 +104,43 @@ http://localhost:8000
 📁 Структура проекта 
 STARK_SITE/
 │
+
 ├── index.html
+
 ├── style.css
+
 ├── script.js
+
 ├── README.md
+
 ├── README.txt
+
 ├── LICENSE
+
 │
+
 ├── images/
+
 │ ├── 1.jpg
+
 │ ├── 2.jpg
+
 │ ├── 3.jpg
+
 │ ├── 4.jpg
+
 │ ├── hero.jpg
+
 │ ├── suit.jpg
+
 │ └── tony.jpg
+
 │
+
 └── video/
+
 ├── intro.mp4
+
 └── .gitkeep
 
 
