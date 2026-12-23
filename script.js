@@ -79,3 +79,70 @@ addEventListener('wheel', (e)=>{
     setTimeout(()=>introWheelLocked=false,800);
   }
 },{passive:true});
+
+
+// Галерея. Стили подключаются здесь, чтобы обновить только script.js.
+(() => {
+  const photos = [...document.querySelectorAll('#gallery .grid .pic img')];
+  if (!photos.length || document.getElementById('photo-view')) return;
+  const css = document.createElement('style');
+  css.textContent = `
+    #gallery .open-shot{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:zoom-in;z-index:15;touch-action:manipulation}
+    #gallery .open-shot:focus-visible{outline:3px solid #8ff0ff;outline-offset:-5px}
+    #gallery .open-shot::after{content:"＋";position:absolute;top:10px;right:10px;background:#05131dcc;color:white;border:1px solid #8ff0ff88;border-radius:50%;font:24px/34px sans-serif;width:34px}
+    #photo-view{background:#07141d;color:white;border:1px solid #8ff0ff66;border-radius:16px;margin:auto;padding:10px;max-width:96vw;max-height:96vh;max-height:96dvh}
+    #photo-view::backdrop{background:#02060ded}
+    #photo-view img{display:block;width:min(86vw,960px);height:calc(90vh - 84px);height:calc(90dvh - 84px);object-fit:contain;touch-action:pan-y pinch-zoom}
+    #photo-view div{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font:16px sans-serif}
+    #photo-view button{background:#102834;border:1px solid #8ff0ff77;border-radius:10px;color:white;font:18px sans-serif;min-height:44px;min-width:44px;cursor:pointer;touch-action:manipulation}
+    #photo-view button:hover{background:#235066}
+    html.viewing-photo{overflow:hidden}
+  `;
+  document.head.append(css);
+  const viewer = document.createElement('dialog');
+  viewer.id = 'photo-view';
+  viewer.setAttribute('aria-label','Просмотр фотографий');
+  viewer.innerHTML = '<img alt=""><div><button aria-label="Предыдущий кадр">←</button><span aria-live="polite"></span><button aria-label="Следующий кадр">→</button><button aria-label="Закрыть">✕</button></div>';
+  document.body.append(viewer);
+  const image = viewer.querySelector('img');
+  const [prev,next,close] = viewer.querySelectorAll('button');
+  let index = 0, start;
+  function show(i) {
+    index = (i + photos.length) % photos.length;
+    const source = photos[index];
+    image.src = source.currentSrc || source.src;
+    image.alt = source.alt;
+    viewer.querySelector('span').textContent = (index+1) + ' / ' + photos.length;
+  }
+  photos.forEach((photo,i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'open-shot';
+    button.setAttribute('aria-label','Увеличить кадр ' + (i+1));
+    button.setAttribute('aria-haspopup','dialog');
+    photo.parentElement.append(button);
+    button.onclick = () => {
+      if (!viewer.showModal) { location.href = photo.src; return; }
+      show(i);
+      viewer.showModal();
+      document.documentElement.classList.add('viewing-photo');
+    };
+  });
+  prev.onclick = () => show(index-1);
+  next.onclick = () => show(index+1);
+  close.onclick = () => viewer.close();
+  viewer.onclose = () => document.documentElement.classList.remove('viewing-photo');
+  viewer.onclick = e => { if(e.target === viewer) viewer.close(); };
+  viewer.onkeydown = e => {
+    if(e.key === 'ArrowLeft') show(index-1);
+    if(e.key === 'ArrowRight') show(index+1);
+  };
+  image.ontouchstart = e => { start = e.touches.length === 1 ? e.touches[0] : null; };
+  image.ontouchend = e => {
+    if(!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)) show(index+(dx<0?1:-1));
+    start = null;
+  };
+})();
