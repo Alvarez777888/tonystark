@@ -51,7 +51,7 @@ document.querySelectorAll('header,.hero>div,.time li,.grid .pic,dl,form,footer,#
 });
 
 
-/* V5 intro */
+/*intro */
 const starkIntro = document.querySelector('#stark-intro');
 const enterSite = document.querySelector('#enter-site');
 
